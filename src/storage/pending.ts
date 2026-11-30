@@ -59,6 +59,15 @@ export function newOpaqueToken(): string {
   return base64url(crypto.getRandomValues(new Uint8Array(32)));
 }
 
+/**
+ * Writes a verification value, or throws. `createVerificationValue` resolves to null, without an
+ * error, when a host's `databaseHooks.verification.create.before` returns false; treated as
+ * written, that showed up later as an expired request or an assertion that couldn't be exchanged.
+ */
+export async function createVerification(adapter: Pick<InternalAdapter, "createVerificationValue">, data: { identifier: string; value: string; expiresAt: Date }): Promise<void> {
+  if (!(await adapter.createVerificationValue(data))) throw new Error(`[saml-idp] a verification.create.before hook refused to store ${data.identifier.slice(0, data.identifier.lastIndexOf(":") + 1)}…`);
+}
+
 export async function sha256b64url(input: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
   return base64url(new Uint8Array(digest));
@@ -92,7 +101,7 @@ export async function consumeContinuation(adapter: InternalAdapter, cid: string)
 
 async function storeValue(adapter: InternalAdapter, prefix: string, data: unknown, ttlSeconds: number): Promise<string> {
   const rid = newOpaqueToken();
-  await adapter.createVerificationValue({
+  await createVerification(adapter, {
     identifier: prefix + rid,
     value: JSON.stringify(data),
     expiresAt: new Date(Date.now() + ttlSeconds * 1000),

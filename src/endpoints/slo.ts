@@ -14,7 +14,7 @@ import { buildLogoutRequest, buildLogoutResponse, parseLogoutRequest, parseLogou
 import { autoPostResponse, confirmPage } from "../saml/post-form";
 import { checkRelayState, decodeAuthnRequest, isSigned, parseRedirectQuery, type RawAuthnRequest, SamlRequestError, verifyMessageSignature } from "../saml/request";
 import { consumeEndingBySlo, forgetParticipants, listParticipants, markEndingBySlo, type Participant, sessionIndexOf, userOfSessionIndex } from "../storage/participants";
-import { newOpaqueToken } from "../storage/pending";
+import { createVerification, newOpaqueToken } from "../storage/pending";
 import { recordRequestId } from "../storage/seen";
 import { sweepExpired } from "../storage/sweep";
 import type { ResolvedServiceProvider } from "../types";
@@ -57,7 +57,7 @@ type Adapter = GenericEndpointContext["context"]["internalAdapter"];
 
 async function store(adapter: Adapter, prefix: string, value: unknown): Promise<string> {
   const id = newOpaqueToken();
-  await adapter.createVerificationValue({ identifier: prefix + id, value: JSON.stringify(value), expiresAt: new Date(Date.now() + HOP_TTL_SECONDS * 1000) });
+  await createVerification(adapter, { identifier: prefix + id, value: JSON.stringify(value), expiresAt: new Date(Date.now() + HOP_TTL_SECONDS * 1000) });
   return id;
 }
 async function consume<T>(adapter: Adapter, prefix: string, id: string | undefined): Promise<T | null> {
@@ -154,7 +154,15 @@ async function nextHop(ctx: GenericEndpointContext, state: PluginState, ls: Logo
       lifetimeSeconds: HOP_TTL_SECONDS,
     });
     ls.current = { spId: sp.id, requestId: id };
-    const sid = await store(ctx.context.internalAdapter, STATE_PREFIX, ls);
+    let sid: string;
+    try {
+      sid = await store(ctx.context.internalAdapter, STATE_PREFIX, ls);
+    } catch (e) {
+      // Without the state its reply can't be matched, so this SP isn't asked: partial, as above.
+      ctx.context.logger.error(`[saml-idp] logout: could not store the state for SP ${sp.id}; reporting PartialLogout`, e);
+      ls.partial = true;
+      continue;
+    }
     // The reply needs no cookies (its state is in RelayState), so either binding works.
     if (sp.singleLogoutService.binding === "post")
       return autoPostResponse(sp.singleLogoutService.url, signedPostMessage(xml, "LogoutRequest", identity.signing), sid, "SAMLRequest");
@@ -170,7 +178,7 @@ async function finish(ctx: GenericEndpointContext, state: PluginState, ls: Logou
   if (!sp?.singleLogoutService) return fail(ctx, state, "LOGOUT_NOT_SUPPORTED", `originating SP ${ls.origin.spId} has no SLO endpoint any more`, { spId: ls.origin.spId, ...tenantOf(sp ?? {}) });
   const identity = await reachableIdentity(ctx, state, sp);
   if (!identity) return fail(ctx, state, "LOGOUT_NOT_SUPPORTED", `originating SP ${sp.id}'s tenant doesn't exist, is disabled or can't sign`, { spId: sp.id, ...tenantOf(sp) });
-  // Metadata's ResponseLocation, when the SP has one, is where responses go (Metadata §2.2.2).
+  // Metadata's ResponseLocation, when the SP has one, is where responses go (Metadata section 2.2.2).
   const responseUrl = sp.singleLogoutService.responseUrl ?? sp.singleLogoutService.url;
   const xml = buildLogoutResponse({
     issuer: identity.entityId,
@@ -318,7 +326,7 @@ async function handleSlo(ctx: SloContext, state: PluginState, tenantKey?: string
     if (!found) return fail(ctx, state, "UNKNOWN_SERVICE_PROVIDER", `logout: issuer not registered (${info.issuer.length} chars)`);
     const sp = await prepareSp(ctx, state, found);
     if (!sp.singleLogoutService) return fail(ctx, state, "LOGOUT_NOT_SUPPORTED", `SP ${sp.id} has no singleLogoutService`, { spId: sp.id, ...tenantOf(sp) });
-    // Profiles §4.4.4.1: a LogoutRequest must be authenticated. With SP certificates: a valid
+    // Profiles section 4.4.4.1: a LogoutRequest must be authenticated. With SP certificates: a valid
     // signature. Without: only the session binding in handleLogoutRequest (SessionIndex).
     const signed = isSigned(raw, xml);
     if (mustSign(sp)) {
@@ -327,7 +335,7 @@ async function handleSlo(ctx: SloContext, state: PluginState, tenantKey?: string
       if (sp.spCertificates.length === 0) throw new SamlRequestError("UNSIGNED_SAML_REQUEST", "no SP certificate available to verify the LogoutRequest");
       verifyMessageSignature(raw, xml, sp.spCertificates, sigOpts);
     }
-    // Bindings §3.4.5.2 / §3.5.5.2: a signed message must say where it's going.
+    // Bindings sections 3.4.5.2 and 3.5.5.2: a signed message must say where it's going.
     if (signed && info.destination === undefined) throw new SamlRequestError("INVALID_SAML_REQUEST", "a signed LogoutRequest needs a Destination");
     const expiresAt = new Date(now.getTime() + (300 + 2 * options.clockSkewSeconds) * 1000);
     if (!(await recordRequestId(ctx.context.adapter as any, sp.id, `logout:${info.id}`, expiresAt))) return fail(ctx, state, "DUPLICATE_REQUEST_ID", `SP ${sp.id}`, { spId: sp.id, ...tenantOf(sp) });

@@ -4,7 +4,7 @@
  * `consumeVerificationValue` (the pending-request pattern), so each assertion is
  * exchanged at most once, whichever instance gets it first. No row exists for any other SP.
  */
-import { sha256b64url } from "./pending";
+import { createVerification, sha256b64url } from "./pending";
 
 const PREFIX = "saml-idp:exchange:";
 
@@ -35,7 +35,7 @@ const identifier = async (assertionId: string) => PREFIX + (await sha256b64url(a
 
 export async function recordExchangeable(adapter: Adapter, assertionId: string, record: ExchangeRecord, skewSeconds: number): Promise<void> {
   const expiresAt = new Date(new Date(record.notOnOrAfter).getTime() + skewSeconds * 1000);
-  await adapter.createVerificationValue({ identifier: await identifier(assertionId), value: JSON.stringify(record), expiresAt });
+  await createVerification(adapter, { identifier: await identifier(assertionId), value: JSON.stringify(record), expiresAt });
 }
 
 /** The record, removed as it is read; null when there is none (never recorded, used, or expired). */
