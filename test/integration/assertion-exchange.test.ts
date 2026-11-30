@@ -253,6 +253,22 @@ describe("assertion exchange (D-071)", () => {
     }
   });
 
+  it("a record a verification.create.before hook refuses (null, no error) is logged like a failed write", async () => {
+    const s = await setup();
+    const create = s.ctx.internalAdapter.createVerificationValue;
+    const error = vi.spyOn(s.ctx.logger, "error");
+    s.ctx.internalAdapter.createVerificationValue = (data: { identifier: string }) =>
+      data.identifier.startsWith("saml-idp:exchange:") ? Promise.resolve(null) : create(data);
+    try {
+      const { assertion } = await s.issue();
+      expect(await codeOf(s.exchange(assertion))).toBe("ALREADY_EXCHANGED");
+      expect(error.mock.calls.some((c) => String(c[0]).includes("as exchangeable"))).toBe(true);
+    } finally {
+      s.ctx.internalAdapter.createVerificationValue = create;
+      error.mockRestore();
+    }
+  });
+
   it("verification makes no outbound request", async () => {
     const s = await setup();
     const { assertion } = await s.issue();

@@ -55,7 +55,7 @@ User clicks "sign out" at SP A
 4. Each **other** participant gets a LogoutRequest signed by the IdP, over its binding (query-signed Redirect, or an auto-posted, XML-signed form). Its LogoutResponse comes back to `/saml2/idp/slo` and continues the chain. The state of each step is a single-use value named by the RelayState, valid for 5 minutes.
 5. The originating SP gets a signed LogoutResponse over its binding, to `responseUrl` if set:
    - `Success` when every participant confirmed;
-   - `Success` / `PartialLogout` when one failed, answered for another request, had a bad signature, has no `singleLogoutService`, or couldn't be listed.
+   - `Success` / `PartialLogout` when one failed, answered for another request, had a bad signature, has no `singleLogoutService`, couldn't be listed, or couldn't be sent its request because its hop state wasn't stored.
 
 An HTTP-POST LogoutRequest is a cross-site POST without cookies, so, as for sign-in, it re-enters on a single-use same-site `slo?cid=` GET before the session is looked at.
 

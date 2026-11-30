@@ -4,6 +4,10 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+
+- **A verification write refused by a database hook now fails where it happens.** When a host's `databaseHooks.verification.create.before` returns false, Better Auth stores nothing and returns `null` without an error, and the plugin took that as written. A signed-out user was sent to sign in and came back to `PENDING_REQUEST_NOT_FOUND`; a Single Logout hop was sent with state that wasn't there, so the logout never finished; an assertion for an SP with `tokenExchange` couldn't be exchanged, with nothing logged. Now the SSO request fails at once, Single Logout skips that SP and tells the originator `PartialLogout`, and the exchange record is logged as not written. Better Auth 1.7.29 made the `null` explicit in its types; every supported version returns it.
+
 ### Documentation
 
 - README: links to the plugin's entry in Better Auth's Community Plugins list.
