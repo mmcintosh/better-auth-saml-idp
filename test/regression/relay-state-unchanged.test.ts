@@ -10,7 +10,7 @@ import { authnRequestXml, Browser, readAutoPost, redirectUrl } from "../support/
 
 describe("D-065: RelayState comes back as it was sent", () => {
   it("characters outside XML's range, such as U+FFFD and U+2028, survive the form", async () => {
-    const relayState = "a�b c<&>\"'";
+    const relayState = "a\uFFFDb\u2028c<&>\"'";
     const html = await autoPostResponse("https://sp.test/acs", "UkVT", relayState).text();
     const value = /name="RelayState" value="([^"]*)"/.exec(html)![1]!;
     const decoded = value.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
