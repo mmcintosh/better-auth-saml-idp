@@ -40,5 +40,13 @@
   "monthly": [
     "Is the public demo (examples/workers-hono) running the latest release? Redeploy it if not (its README has the command)."
   ],
-  "overrides": []
+  "overrides": [
+    {
+      "selector": "effect@<3.22.1",
+      "via": "@prisma/config@7",
+      "dependency": "effect",
+      "fixedIn": "3.22.1",
+      "why": "GHSA-7589-6fvf-x4pw (high), through Prisma in the tests and the Next.js example (development only)."
+    }
+  ]
 }
