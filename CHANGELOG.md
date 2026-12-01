@@ -8,6 +8,8 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 - Development only: cross-spawn 7.1.2 (was 7.0.6), which Prisma brings into the tests, for [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). The plugin doesn't depend on it.
 - Development only: the OSV and Dependabot ignore lists for the release job's npm now include glob ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c)), which npm 12.2.3 bundles; only a newer npm can update it.
+- Development only: ws 8.23.1 (was 8.21.0), which wrangler and the Workers test pool bring in through miniflare, for [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr); an override in the workspace and the CharDB examples until miniflare depends on a fixed version. The plugin doesn't depend on it.
+- Development only: the same ignore lists now include the glob ([GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)), minimatch ([GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)) and tar ([GHSA-25mm-r35j-6hgm](https://github.com/advisories/GHSA-25mm-r35j-6hgm)) that npm 12.2.3 bundles; no npm release has fixed versions yet.
 
 ## [1.8.1] - 2026-11-30
 
