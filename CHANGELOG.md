@@ -4,6 +4,11 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Project
+
+- Development only: cross-spawn 7.1.2 (was 7.0.6), which Prisma brings into the tests, for [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). The plugin doesn't depend on it.
+- Development only: the OSV and Dependabot ignore lists for the release job's npm now include glob ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c)), which npm 12.2.3 bundles; only a newer npm can update it.
+
 ## [1.8.1] - 2026-11-30
 
 A fix for hosts whose `verification.create.before` hook can refuse writes: SAML sign-in, Single Logout and token exchange now fail where the write is refused, instead of later and misleadingly. Upgrade if you use that hook.
