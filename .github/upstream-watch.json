@@ -49,7 +49,7 @@
       "why": "GHSA-7589-6fvf-x4pw (high), through Prisma in the tests and the Next.js example (development only)."
     },
     {
-      "selector": "ws@<8.23.0",
+      "selector": "ws@>=8.0.0 <8.23.0",
       "via": "miniflare@beta",
       "dependency": "ws",
       "fixedIn": "8.23.0",
