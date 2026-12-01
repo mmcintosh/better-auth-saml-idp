@@ -47,6 +47,13 @@
       "dependency": "effect",
       "fixedIn": "3.22.1",
       "why": "GHSA-7589-6fvf-x4pw (high), through Prisma in the tests and the Next.js example (development only)."
+    },
+    {
+      "selector": "ws@>=8.0.0 <8.23.0",
+      "via": "miniflare@beta",
+      "dependency": "ws",
+      "fixedIn": "8.23.0",
+      "why": "GHSA-37g9-w4hg-h9qr (high), through wrangler and the Workers test pool (development only); the CharDB examples override it in their own package.json too."
     }
   ]
 }
