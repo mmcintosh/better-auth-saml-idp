@@ -21,6 +21,11 @@ ignoreUntil = 2027-01-06T00:00:00Z
 reason = "brace-expansion, bundled inside npm (release job only); updated only by a newer npm"
 
 [[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "glob, bundled inside npm (release job only); updated only by a newer npm"
+
+[[IgnoredVulns]]
 id = "GHSA-ch52-4w7c-c8xp"
 ignoreUntil = 2027-01-06T00:00:00Z
 reason = "http-cache-semantics, bundled inside npm (release job only); updated only by a newer npm"

@@ -45,6 +45,7 @@ updates:
     ignore:
       - dependency-name: undici
       - dependency-name: brace-expansion
+      - dependency-name: glob
       - dependency-name: ip-address
       - dependency-name: http-cache-semantics
       - dependency-name: postcss-selector-parser
