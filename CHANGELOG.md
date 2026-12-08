@@ -11,6 +11,7 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 - Development only: ws 8.23.1 (was 8.21.0), which wrangler and the Workers test pool bring in through miniflare, for [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr); an override in the workspace and the CharDB examples until miniflare depends on a fixed version. The plugin doesn't depend on it.
 - Development only: the same ignore lists now include the glob ([GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)), minimatch ([GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)) and tar ([GHSA-25mm-r35j-6hgm](https://github.com/advisories/GHSA-25mm-r35j-6hgm)) that npm 12.2.3 bundles; no npm release has fixed versions yet.
 - Development only: Better Auth 1.7.30 (was 1.7.29) in development and the examples. It brings fast-xml-parser 5.12.1 for [GHSA-7cfw-w2rf-f3jc](https://github.com/advisories/GHSA-7cfw-w2rf-f3jc) through `@better-auth/sso`, which the tests use. No plugin code changes.
+- Development only: the dependency review accepts the LGPL-3.0 libvips binaries that come with sharp, which the Next.js example and the tests use. The plugin doesn't depend on sharp.
 
 ## [1.8.1] - 2026-11-30
 
