@@ -58,11 +58,17 @@ const databases: Record<string, (tenants?: boolean) => Promise<Db>> = {
   async mysql() {
     const mysql = await import("mysql2/promise");
     const name = `saml_matrix_${Date.now().toString(36)}`;
-    const admin = await mysql.createConnection(URL_);
+    // mysql2 3.26 refuses to fetch MySQL 8's RSA key over plain TCP; this is a local test server.
+    const admin = await mysql.createConnection({ uri: URL_, allowPublicKeyRetrieval: true });
     await admin.query(`CREATE DATABASE ${name}`);
     const url = new URL(URL_);
     url.pathname = `/${name}`;
-    const pool = mysql.createPool({ uri: url.toString(), connectionLimit: 10, timezone: "Z" });
+    const pool = mysql.createPool({
+      uri: url.toString(),
+      connectionLimit: 10,
+      timezone: "Z",
+      allowPublicKeyRetrieval: true,
+    });
     return {
       database: pool,
       migrate: true,
