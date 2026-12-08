@@ -49,7 +49,18 @@ jobs:
           # elkjs (EPL-2.0, graph layout) and robust-predicates (public domain and Unlicense) come
           # with Prisma Studio, inside the Prisma 7 CLI the adapter tests use (D-068); development only.
           # npm itself (Artistic-2.0) is the release job's CLI (.github/npm-cli), run in CI, never shipped.
-          allow-dependencies-licenses: pkg:npm/caniuse-lite, pkg:npm/elkjs, pkg:npm/robust-predicates, pkg:npm/npm
+          # sharp's prebuilt binaries bundle libvips (LGPL-3.0-or-later). Next.js takes sharp as an
+          # optional dependency (the Next.js example) and Miniflare uses it in the tests; nothing the
+          # package ships depends on it. The list has no wildcards: a new sharp platform needs adding.
+          allow-dependencies-licenses: >-
+            pkg:npm/caniuse-lite, pkg:npm/elkjs, pkg:npm/robust-predicates, pkg:npm/npm,
+            pkg:npm/@img/sharp-libvips-darwin-arm64, pkg:npm/@img/sharp-libvips-darwin-x64,
+            pkg:npm/@img/sharp-libvips-linux-arm, pkg:npm/@img/sharp-libvips-linux-arm64,
+            pkg:npm/@img/sharp-libvips-linux-ppc64, pkg:npm/@img/sharp-libvips-linux-riscv64,
+            pkg:npm/@img/sharp-libvips-linux-s390x, pkg:npm/@img/sharp-libvips-linux-x64,
+            pkg:npm/@img/sharp-libvips-linuxmusl-arm64, pkg:npm/@img/sharp-libvips-linuxmusl-x64,
+            pkg:npm/@img/sharp-wasm32, pkg:npm/@img/sharp-win32-arm64, pkg:npm/@img/sharp-win32-ia32,
+            pkg:npm/@img/sharp-win32-x64
           comment-summary-in-pr: never
 
   osv:
