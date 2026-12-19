@@ -24,10 +24,10 @@
     "migrations:generate": "bun --env-file=.dev.vars node_modules/@chardb/core/dist/cli/bin.mjs migrations generate"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.9",
+    "@astrojs/react": "7.1.10",
     "@chardb/core": "file:../../vendor/chardb-core-0.1.0-main-e6cf5c9.tgz",
     "@chardb/react": "file:../../vendor/chardb-react-0.1.0-main-e6cf5c9.tgz",
-    "astro": "7.4.14",
+    "astro": "7.5.2",
     "better-auth": "1.7.30",
     "better-auth-saml-idp": "^1.8.1",
     "drizzle-orm": "0.45.4",
@@ -43,16 +43,16 @@
     "ws": "^8.23.0"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.11.1",
-    "@cloudflare/workers-types": "5.20261208.1",
+    "@cloudflare/vitest-plugin": "1.12.1",
+    "@cloudflare/workers-types": "5.20261214.1",
     "@msw/cloudflare": "0.2.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "msw": "3.0.10",
+    "msw": "3.0.11",
     "typescript": "5.9.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "5.1.2",
-    "wrangler": "4.172.1"
+    "wrangler": "4.175.0"
   }
 }
