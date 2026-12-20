@@ -19,7 +19,7 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
       - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
-        with: { mode: firewall-free }
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       - run: pnpm build
       - name: inspect

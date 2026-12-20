@@ -26,7 +26,7 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
       - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
-        with: { mode: firewall-free }
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       - run: pnpm typecheck && pnpm lint && pnpm test && pnpm test:wasm && pnpm pack:check
       # The published package's runtime dependencies only, not the examples'.
@@ -45,7 +45,7 @@ jobs:
         with: { node-version: 24, cache: pnpm, registry-url: "https://registry.npmjs.org" }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
       - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
-        with: { mode: firewall-free }
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       - id: meta
         env: { REF_NAME: "${{ github.ref_name }}", REF: "${{ github.ref }}" }
@@ -105,7 +105,7 @@ jobs:
       # npm >= 11.15 for `npm stage`, pinned by integrity in .github/npm-cli/package-lock.json.
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
       - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
-        with: { mode: firewall-free }
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw npm ci --prefix .github/npm-cli --no-audit --no-fund && .github/npm-cli/node_modules/.bin/npm --version
       # Pre-releases (X.Y.Z-rc.N) go to the `next` dist-tag, so a plain install never gets one;
       # npm refuses a pre-release without an explicit tag anyway.
