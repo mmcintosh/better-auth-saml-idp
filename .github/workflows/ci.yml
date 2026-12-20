@@ -24,8 +24,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "${{ matrix.node }}", cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with: { mode: firewall-free }
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       - run: sfw scripts/use-better-auth.sh ${{ matrix.better-auth }}
       - run: pnpm typecheck
@@ -78,8 +78,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with: { mode: firewall-free }
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       # Service containers can't take arguments (--replSet), so MongoDB starts here.
       - if: matrix.db == 'mongodb'
@@ -105,8 +105,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with: { mode: firewall-free }
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile && pnpm build
       - if: matrix.runtime == 'bun'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -131,8 +131,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with: { mode: firewall-free }
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       - run: pnpm build           # the plugin's dist/, which the example imports
       - working-directory: examples/nextjs
@@ -168,8 +168,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with: { mode: firewall-free }
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       - run: pnpm build           # the plugin's dist/, which the example imports
       - working-directory: examples/workers-neon
@@ -203,8 +203,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: pnpm }
       # Socket Firewall (D-073): blocks packages Socket has confirmed as malware before they download.
-      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
-        with: { mode: firewall-free }
+      - uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+        with: { mode: firewall-free, shims: "false" }
       - run: sfw pnpm install --frozen-lockfile
       - run: npx playwright install --with-deps chromium
       - run: pnpm e2e
