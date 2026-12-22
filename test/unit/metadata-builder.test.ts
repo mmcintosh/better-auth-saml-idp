@@ -3,7 +3,7 @@
 // schema reordering the metadata endpoint used to apply (D-028). samlify stays a devDependency for
 // this comparison and for the test SPs; the published package no longer depends on it.
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import * as samlify from "samlify";
 import { describe, expect, inject, it } from "vitest";
 import { resolveOptions } from "../../src/options";
@@ -100,8 +100,8 @@ describe("IdP metadata builder = what samlify produced (D-074)", () => {
     }
   });
 
-  it("escaping: entity IDs and URLs with & < > \" ', with and without Single Logout", () => {
-    fc.assert(
+  it("escaping: entity IDs and URLs with & < > \" ', with and without Single Logout", async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[a-z&<>"' ]{1,12}$/), fc.boolean(), (junk, singleLogout) => {
         const options = resolveOptions(baseOptions({ singleLogout: { enabled: singleLogout } } as any));
         const identity: IdpIdentity = { ...rootIdentity(options, "https://auth.test/api/auth"), entityId: `https://idp.test/${junk}`, ssoUrl: `https://idp.test/sso?q=${junk}`, sloUrl: `https://idp.test/slo?q=${junk}` };

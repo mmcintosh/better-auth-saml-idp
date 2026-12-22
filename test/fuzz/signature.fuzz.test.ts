@@ -1,6 +1,6 @@
 // Property-based fuzzing of the XML signature verifier (D-025): whatever an attacker does to a
 // correctly signed message, it must never verify. Runs: FUZZ_RUNS (default 150).
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { SignedXml } from "xml-crypto";
 import { describe, expect, inject, it } from "vitest";
 import { parseXmlStrict } from "../../src/saml/xml";
@@ -45,14 +45,14 @@ describe("fuzz: the XML signature verifier", () => {
     expect(verifies(ORIGINAL)).toBe(true);
   });
 
-  it("changing any character of any signed value (root attributes, Issuer) never verifies", () => {
+  it("changing any character of any signed value (root attributes, Issuer) never verifies", async () => {
     // Spans of signed content: every root attribute value, and the Issuer text.
     const root = /^<samlp:AuthnRequest [^>]*>/.exec(ORIGINAL)![0];
     const spans: [number, number][] = [];
     for (const m of root.matchAll(/="([^"]*)"/g)) spans.push([m.index! + 2, m.index! + 2 + m[1]!.length]);
     const issuer = /<saml:Issuer>([^<]*)<\/saml:Issuer>/.exec(ORIGINAL)!;
     spans.push([issuer.index! + "<saml:Issuer>".length, issuer.index! + "<saml:Issuer>".length + issuer[1]!.length]);
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: spans.length - 1 }), fc.nat(), safeChar, (s, offset, ch) => {
         const [a, b] = spans[s]!;
         if (b === a) return true;
@@ -65,9 +65,9 @@ describe("fuzz: the XML signature verifier", () => {
     );
   });
 
-  it("wrapping the signed request anywhere inside an attacker's request never verifies the outer one", () => {
+  it("wrapping the signed request anywhere inside an attacker's request never verifies the outer one", async () => {
     const inner = ORIGINAL.replace(SIG, "");
-    fc.assert(
+    await fc.assert(
       fc.property(
         idChars,
         fc.constantFrom("samlp:Extensions", "x:w", "x:a"),
@@ -88,8 +88,8 @@ describe("fuzz: the XML signature verifier", () => {
     );
   });
 
-  it("adding an element carrying the signed ID (ID, Id or id, any namespace, any position) never verifies", () => {
-    fc.assert(
+  it("adding an element carrying the signed ID (ID, Id or id, any namespace, any position) never verifies", async () => {
+    await fc.assert(
       fc.property(fc.constantFrom("ID", "Id", "id", "x:ID", "x:Id"), fc.constantFrom("afterIssuer", "end", "inIssuer"), (attr, where) => {
         const el = `<x:c xmlns:x="urn:x" ${attr}="_orig"/>`;
         const xml =
@@ -104,9 +104,9 @@ describe("fuzz: the XML signature verifier", () => {
     );
   });
 
-  it("moving, duplicating or re-parenting the Signature never verifies", () => {
+  it("moving, duplicating or re-parenting the Signature never verifies", async () => {
     const withoutSig = ORIGINAL.replace(SIG, "");
-    fc.assert(
+    await fc.assert(
       fc.property(fc.constantFrom("dup", "inIssuer", "end", "wrapped", "twiceNested"), (how) => {
         const xml =
           how === "dup"
@@ -124,7 +124,7 @@ describe("fuzz: the XML signature verifier", () => {
     );
   });
 
-  it("any random byte flip anywhere never produces a verified *different* document", () => {
+  it("any random byte flip anywhere never produces a verified *different* document", async () => {
     // A flip may land in insignificant whitespace between attributes, or turn base64 padding in the
     // SignatureValue into whitespace (same signature bytes), and still verify; that's fine as long
     // as what the application reads (the signed content, outside the Signature) is unchanged.
@@ -137,7 +137,7 @@ describe("fuzz: the XML signature verifier", () => {
       return [d.getAttribute("ID"), d.getAttribute("Destination"), d.getAttribute("AssertionConsumerServiceURL"), d.getAttribute("IssueInstant"), content].join("|");
     };
     const expected = canonical(ORIGINAL);
-    fc.assert(
+    await fc.assert(
       fc.property(fc.nat({ max: ORIGINAL.length - 1 }), fc.integer({ min: 32, max: 126 }), (at, code) => {
         const mutated = ORIGINAL.slice(0, at) + String.fromCharCode(code) + ORIGINAL.slice(at + 1);
         if (!verifies(mutated)) return true;
