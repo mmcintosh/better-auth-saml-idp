@@ -54,13 +54,6 @@
       "dependency": "mysql2",
       "fixedIn": "3.25.0",
       "why": "GHSA-f763-mv98-7rv9 (high), through Prisma's CLI in the tests and the examples (development only)."
-    },
-    {
-      "selector": "ws@>=8.0.0 <8.23.0",
-      "via": "miniflare@beta",
-      "dependency": "ws",
-      "fixedIn": "8.23.0",
-      "why": "GHSA-37g9-w4hg-h9qr (high), through wrangler and the Workers test pool (development only); the CharDB examples override it in their own package.json too."
     }
   ]
 }

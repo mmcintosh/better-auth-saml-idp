@@ -39,8 +39,7 @@
   "overrides": {
     "@chardb/core": "$@chardb/core",
     "sharp": "^0.35.5",
-    "source-map-js": "^1.2.2",
-    "ws": "^8.23.0"
+    "source-map-js": "^1.2.2"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.13.0",
