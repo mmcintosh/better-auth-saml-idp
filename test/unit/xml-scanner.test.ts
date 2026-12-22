@@ -2,7 +2,7 @@
 // xmldom does. It must be linear in the input, cap nesting depth (xmldom is quadratic in nested
 // namespace declarations), keep tracking namespace scopes correctly, and never refuse a
 // well-formed document.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MAX_XML_DEPTH, parseXmlStrict } from "../../src/saml/xml";
 
@@ -93,8 +93,8 @@ describe("xml scanner: never refuses a well-formed document", () => {
     ),
   })).node;
 
-  it("any generated well-formed tree parses", () => {
-    fc.assert(
+  it("any generated well-formed tree parses", async () => {
+    await fc.assert(
       fc.property(tree, (body) => {
         parseXmlStrict(`<?xml version="1.0"?><root>${body}</root>`);
       }),

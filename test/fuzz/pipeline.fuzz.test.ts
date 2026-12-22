@@ -3,7 +3,7 @@
 // error type), and whatever the user data, the issued Response is well-formed, schema-valid and
 // verifies. Runs: FUZZ_RUNS (default 150).
 import { deflateRawSync } from "node:zlib";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, inject, it } from "vitest";
 import { compileAttributeMap } from "../../src/attributes";
 import { resolveOptions } from "../../src/options";
@@ -59,7 +59,7 @@ const LOGOUT_RESPONSE =
 describe("fuzz: inbound input only ever produces clean rejections", () => {
   it("parseRedirectQuery: any query string", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.oneof(
           fc.string({ maxLength: 400 }),
           fc.array(fc.tuple(fc.constantFrom("SAMLRequest", "RelayState", "SigAlg", "Signature", "SAMLResponse", "Relay%53tate", "x"), fc.string({ maxLength: 60 })), { maxLength: 6 }).map((ps) => ps.map(([k, v]) => `${k}=${v}`).join("&")),
@@ -72,7 +72,7 @@ describe("fuzz: inbound input only ever produces clean rejections", () => {
 
   it("decodeAuthnRequest: any base64, any DEFLATE, either binding", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.oneof(
           fc.string({ maxLength: 300 }),
           fc.uint8Array({ maxLength: 300 }).map((b) => Buffer.from(b).toString("base64")),
@@ -88,7 +88,7 @@ describe("fuzz: inbound input only ever produces clean rejections", () => {
 
   it("parseAuthnRequest: random insertions, deletions and replacements in a valid request", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(fc.tuple(fc.nat(), fc.constantFrom("insert", "delete", "replace"), fc.string({ minLength: 1, maxLength: 12 })), { minLength: 1, maxLength: 4 }),
         async (edits) => {
           let xml = VALID;
@@ -114,7 +114,7 @@ describe("fuzz: inbound input only ever produces clean rejections", () => {
     await parseLogoutRequest(LOGOUT_REQUEST, validator, opts);
     await parseLogoutResponse(LOGOUT_RESPONSE, validator, opts);
     await fc.assert(
-      fc.asyncProperty(edits, fc.boolean(), (list, request) =>
+      fc.property(edits, fc.boolean(), (list, request) =>
         onlyCleanErrors(async () => {
           const info = request ? await parseLogoutRequest(mutate(LOGOUT_REQUEST, list), validator, opts) : await parseLogoutResponse(mutate(LOGOUT_RESPONSE, list), validator, opts);
           expect(info.issuer.length).toBeGreaterThan(0);
@@ -127,7 +127,7 @@ describe("fuzz: inbound input only ever produces clean rejections", () => {
   it("serviceProviderFromMetadata: random edits in real SP metadata (Cloudflare Access)", async () => {
     await serviceProviderFromMetadata(cloudflareMetadata, { id: "cf" });
     await fc.assert(
-      fc.asyncProperty(edits, (list) =>
+      fc.property(edits, (list) =>
         onlyCleanErrors(async () => {
           const r = await serviceProviderFromMetadata(mutate(cloudflareMetadata, list), { id: "cf" });
           // Anything accepted is a usable SP entry.
@@ -139,8 +139,8 @@ describe("fuzz: inbound input only ever produces clean rejections", () => {
     );
   });
 
-  it("parseXmlStrict: any string, bounded time", () => {
-    fc.assert(
+  it("parseXmlStrict: any string, bounded time", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.string({ maxLength: 2000 }), fc.string({ maxLength: 200 }).map((s) => `<a ${s}>`), fc.string({ maxLength: 200 }).map((s) => `<a xmlns:p="u" p:x="1" ${s}/>`)), (s) => {
         const t = performance.now();
         try {
@@ -154,8 +154,8 @@ describe("fuzz: inbound input only ever produces clean rejections", () => {
     );
   });
 
-  it("logSafe: never returns control characters, always bounded", () => {
-    fc.assert(
+  it("logSafe: never returns control characters, always bounded", async () => {
+    await fc.assert(
       fc.property(fc.string({ maxLength: 500 }), fc.integer({ min: 1, max: 200 }), (s, max) => {
         const out = logSafe(s, max);
         // biome-ignore lint/suspicious/noControlCharactersInRegex: checking for control characters
@@ -165,8 +165,8 @@ describe("fuzz: inbound input only ever produces clean rejections", () => {
     );
   });
 
-  it("escapeXml: output never contains markup characters unescaped, nor characters XML can't carry", () => {
-    fc.assert(
+  it("escapeXml: output never contains markup characters unescaped, nor characters XML can't carry", async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: "binary", maxLength: 200 }), (s) => {
         const out = escapeXml(s);
         NOT_XML_CHAR_TEST.lastIndex = 0;
@@ -190,7 +190,7 @@ describe("fuzz: whatever the user data, the issued Response is valid and verifie
 
   it("NameID and attribute values round-trip exactly (or are refused), and the Response stays schema-valid and signed", async () => {
     await fc.assert(
-      fc.asyncProperty(userText, fc.array(fc.tuple(fc.stringMatching(/^[A-Za-z][A-Za-z0-9._:-]{0,20}$/), userText), { maxLength: 4 }), async (nameId, attrs) => {
+      fc.property(userText, fc.array(fc.tuple(fc.stringMatching(/^[A-Za-z][A-Za-z0-9._:-]{0,20}$/), userText), { maxLength: 4 }), async (nameId, attrs) => {
         if (nameId.length === 0) return true;
         const attributes = Object.fromEntries(attrs);
         let built: ReturnType<typeof buildSignedResponse>;
@@ -232,7 +232,7 @@ describe("fuzz: whatever the user data, the issued Response is valid and verifie
     );
   });
 
-  it("attribute maps never throw on any user object, and only emit strings or string arrays", () => {
+  it("attribute maps never throw on any user object, and only emit strings or string arrays", async () => {
     const map = compileAttributeMap({
       a: "anything",
       b: { field: "anything", split: "," },
@@ -241,7 +241,7 @@ describe("fuzz: whatever the user data, the issued Response is valid and verifie
       e: { value: ["x", "y"] },
       f: { organization: "roles" },
     });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.dictionary(fc.constantFrom("anything", "other", "__proto__", "constructor"), fc.anything()), (user) => {
         const out = map(user as any, { organizations: [], organization: undefined });
         return Object.values(out).every((v) => typeof v === "string" || (Array.isArray(v) && v.every((x) => typeof x === "string")));
