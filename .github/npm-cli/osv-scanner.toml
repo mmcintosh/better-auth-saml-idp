@@ -66,6 +66,11 @@ ignoreUntil = 2027-01-06T00:00:00Z
 reason = "postcss-selector-parser, bundled inside npm (release job only); updated only by a newer npm"
 
 [[IgnoredVulns]]
+id = "GHSA-fc4x-77cm-c82f"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "promzard, bundled inside npm (release job only); updated only by a newer npm"
+
+[[IgnoredVulns]]
 id = "GHSA-25mm-r35j-6hgm"
 ignoreUntil = 2027-01-06T00:00:00Z
 reason = "tar, bundled inside npm (release job only); updated only by a newer npm"

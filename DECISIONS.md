@@ -2291,6 +2291,7 @@ samlify is a development dependency only: the tests' strict service provider. Th
 - **Checked again 2026-11-19** with @cloudflare/vitest-plugin 1.8.5, installed for the check while under a day old: the same 46 tests fail. The hold stays.
 - **Checked again 2026-11-29** with @cloudflare/vitest-plugin 1.9.2: the same 46 tests fail. The hold stays.
 - **Checked again 2026-12-20** with @cloudflare/vitest-plugin 1.13.0: the same 46 tests fail. The hold stays.
+- **Checked again 2026-12-22** with @cloudflare/vitest-plugin 1.13.2, installed for the check while under a day old: the same 46 tests fail. The hold stays.
 
 ## D-088: Better Auth floor 1.7.16 (2026-11-06)
 
