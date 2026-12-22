@@ -3,7 +3,7 @@ version: "3.8" # needed by docker-compose v1; ignored by the v2 plugin
 # They never call the IdP server-to-server; only the browser does, as in real SSO.
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    image: quay.io/keycloak/keycloak:26.8@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17
     command: start-dev
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
