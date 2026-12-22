@@ -61,6 +61,11 @@ ignoreUntil = 2027-01-06T00:00:00Z
 reason = "minimatch, bundled inside npm (release job only); updated only by a newer npm"
 
 [[IgnoredVulns]]
+id = "GHSA-67xj-gfww-g738"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "postcss-selector-parser, bundled inside npm (release job only); updated only by a newer npm"
+
+[[IgnoredVulns]]
 id = "GHSA-rj75-hqrm-r3gf"
 ignoreUntil = 2027-01-06T00:00:00Z
 reason = "postcss-selector-parser, bundled inside npm (release job only); updated only by a newer npm"
