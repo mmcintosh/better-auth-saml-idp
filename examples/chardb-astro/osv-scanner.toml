@@ -1,8 +1,49 @@
-# OSV-Scanner (and OpenSSF Scorecard, which reads this file) ignores these advisories in this example.
+# OSV-Scanner, OpenSSF Scorecard and the chardb-audit job (.github/workflows/dependencies.yml) read
+# this file and ignore these advisories in this example.
 # The example is a development demo, never part of the published package. Each entry expires, so it
 # is looked at again.
 
 [[IgnoredVulns]]
-id = "GHSA-ch52-4w7c-c8xp"
+id = "GHSA-4x64-245j-54h4"
 ignoreUntil = 2027-01-06T00:00:00Z
-reason = "http-cache-semantics 4.2.0 through Astro (its image cache); no fixed release yet. Example only: take the fix when http-cache-semantics releases one"
+reason = "css-what 7.0.0 through Astro (svgo, css-select); fixed in 8.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "css-what 7.0.0 through Astro (svgo, css-select); fixed in 8.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "css-what 7.0.0 through Astro (svgo, css-select); fixed in 8.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "domutils 3.2.2 through Astro (svgo, css-select); fixed in 4.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "domutils 3.2.2 through Astro (svgo, css-select); fixed in 4.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "domutils 3.2.2 through Astro (svgo, css-select); fixed in 4.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "domutils 3.2.2 through Astro (svgo, css-select); fixed in 4.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "domutils 3.2.2 through Astro (svgo, css-select); fixed in 4.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+ignoreUntil = 2027-01-06T00:00:00Z
+reason = "domutils 3.2.2 through Astro (svgo, css-select); fixed in 4.1.0, a major version svgo doesn't take yet. Example only: take the fix when svgo does"
