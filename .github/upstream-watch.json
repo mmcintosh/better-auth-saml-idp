@@ -31,6 +31,12 @@
       "takeWhen": "Dependabot proposes the newer npm (it does on its own, or comes by hand when it can't); check its alerts close."
     },
     {
+      "name": "css-what and domutils in the Astro CharDB example",
+      "npm": "svgo",
+      "because": "their advisories are fixed only in major versions svgo's css-select doesn't take; examples/chardb-astro/osv-scanner.toml ignores them.",
+      "takeWhen": "svgo brings in css-what 8.1.0 and domutils 4.1.0 or newer; then remove their entries in examples/chardb-astro/osv-scanner.toml."
+    },
+    {
       "name": "samlify 2.14+ in the tests (D-087)",
       "npm": "samlify",
       "because": "since 2.14.0 samlify ships build/src/xml.js, and @cloudflare/vitest-plugin resolves its require(\"xml\") to that sibling file instead of the xml package, so the workerd tests fail.",
