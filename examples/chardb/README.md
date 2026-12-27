@@ -40,7 +40,7 @@ Host admins (`SAML_REGISTRY_ADMINS`) see everything. An organization's owners an
 
 ## Run it locally
 
-Bun 1.2.22 or newer and Node.js 22 or newer. From this folder (it installs with Bun, outside the repository's pnpm workspace):
+Bun 1.4.0 or newer and Node.js 22 or newer. From this folder (it installs with Bun, outside the repository's pnpm workspace):
 
 ```sh
 bun install
